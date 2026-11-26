@@ -1,0 +1,111 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{microtype}
+
+% ============================================================
+% TODO NOTES AND COMMENTS
+% ============================================================
+
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage{subcaption}
+
+% General inline TODO note
+\newcommand{\mytodo}[1]{%
+    \todo[inline, backgroundcolor=yellow!30]{#1}%
+}
+
+% Instructor - Brian (Red)
+\newcommand{\brian}[2][]{%
+    \todo[caption={}, backgroundcolor=red!30,#1]{%
+        \textbf{Brian:} #2}%
+}
+
+% TA - Huynh (Blue)
+\newcommand{\huynh}[2][]{%
+    \todo[caption={}, backgroundcolor=blue!25,#1]{%
+        \textbf{Huynh:} #2}%
+}
+
+% TA - Johnny (Green)
+\newcommand{\johnny}[2][]{%
+    \todo[caption={}, backgroundcolor=green!30,#1]{%
+        \textbf{Johnny:} #2}%
+}
+
+% TA - Jake (Orange)
+\newcommand{\jake}[2][]{%
+    \todo[caption={}, backgroundcolor=orange!30,#1]{%
+        \textbf{Jake:} #2}%
+}
+
+% Student (Purple)
+\newcommand{\student}[2][]{%
+    \todo[caption={}, backgroundcolor=violet!25,#1]{%
+        \textbf{Student:} #2}%
+}
+
+% ============================================================
+% OPTIONAL: Disable all TODO notes for the final submission
+% Change \showtodostrue to \showtodosfalse
+% ============================================================
+
+\newif\ifshowtodos
+\showtodostrue
+
+\ifshowtodos
+    % Comments are visible.
+\else
+    \renewcommand{\mytodo}[1]{}
+    \renewcommand{\brian}[2][]{}
+    \renewcommand{\huynh}[2][]{}
+    \renewcommand{\johnny}[2][]{}
+    \renewcommand{\jake}[2][]{}
+    \renewcommand{\student}[2][]{}
+\fi
+
+
+
+\title{Your Title here}
+\author{Student Name\\Department of Intelligent Systems and Robotics\\University of West Florida\\\texttt{student@uwf.edu}}
+\date{}
+\renewcommand{\shorttitle}{Your short title here}
+\hypersetup{pdftitle={From Simulation to Reality: Generalizable and Adaptive Embodied Agents for Physical Interaction},pdfauthor={Student Name}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+% TODO: Write 150--250 words. Explain the problem, survey scope, taxonomy,
+% primary comparative findings and open challenges. Do not invent results.
+This is a writing prompt, not a completed abstract. Replace it with a concise, evidence-based summary of the survey.
+\end{abstract}
+\keywords{sim-to-real transfer \and embodied agents \and domain randomization \and robot adaptation}
+
+\noindent\textbf{Supporting reference repository:} \url{https://github.com/USERNAME/REPOSITORY}.
+% IMPORTANT: Replace this URL with the student's actual PUBLIC GitHub reference repository.
+
+% You will start the body from this section; begin with the introduction and then follow the recommended structure in the final project instructions.
+\section{Introduction}
+
+
+% Make sure you finish the checklist below before submission.
+\section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
+\begin{itemize}
+ \item At least 20 scholarly references, verified and cited in the paper.
+ \item Clear taxonomy and comparison, not a list of paper summaries.
+ \item At most 10 pages of content, excluding references.
+ \item Public GitHub reference repository linked in the PDF and organized by the same taxonomy.
+ \item Bibliography and repository contain all cited works; README explains categories.
+ \item Submit PDF and public repository through Canvas by December 10, 2026.
+\end{itemize}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

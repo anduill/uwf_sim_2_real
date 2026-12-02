@@ -96,6 +96,14 @@ Embodied agent policies trained in simulations often result in poorly performing
 \section{Introduction}
 Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.
 
+
+\section{Some Themes Pertaining to Difficulty with Sim2Real}
+\subsection{Visual Perception}
+Disparities in visual Perception\citep{uavVln}
+\subsection{Physical Dynamics}
+Disparities in Physical Dynamics\citep{uavVln}
+\subsection{Environmental Complexity}
+The real world is very complex and very difficult to simulate in sufficient fidelity to account for every scenario \citep{uavVln}.  In Wanderland, a LiDAR-inertial-visual (LIV) SLAM system is used to fuse complementary sensor streams and produce metric-scale point clouds and highly accurate camera poses \citep{wanderland} (real-to-sim framework \citep{embodiedAiSurvey}).  One of most effective real-to-sim techniques is Gaussian Splatting.  For example, in \citep{gsslam} the scene is represented as 3D Gaussians with differentiable splatting, so mapping and tracking stay both fast and photo-realistic.  
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

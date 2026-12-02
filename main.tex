@@ -103,7 +103,11 @@ Disparities in visual Perception\citep{uavVln}
 \subsection{Physical Dynamics}
 Disparities in Physical Dynamics\citep{uavVln}
 \subsection{Environmental Complexity}
-The real world is very complex and very difficult to simulate in sufficient fidelity to account for every scenario \citep{uavVln}.  In Wanderland, a LiDAR-inertial-visual (LIV) SLAM system is used to fuse complementary sensor streams and produce metric-scale point clouds and highly accurate camera poses \citep{wanderland} (real-to-sim framework \citep{embodiedAiSurvey}).  One of most effective real-to-sim techniques is Gaussian Splatting.  For example, in \citep{gsslam} the scene is represented as 3D Gaussians with differentiable splatting, so mapping and tracking stay both fast and photo-realistic.  
+The real world is very complex and very difficult to simulate in sufficient fidelity to account for every scenario \citep{uavVln}.  In Wanderland, a LiDAR-inertial-visual (LIV) SLAM system is used to fuse complementary sensor streams and produce metric-scale point clouds and highly accurate camera poses \citep{wanderland} (real-to-sim framework \citep{embodiedAiSurvey}).  One of most effective real-to-sim techniques is Gaussian Splatting.  For example, in \citep{gsslam} the scene is represented as 3D Gaussians with differentiable splatting, so mapping and tracking stay both fast and photo-realistic.
+\subsection{Deployment considerations}
+Complex reasoning systems often require substantial hardware to run and are not practical on some mobile platforms like a small drone or robot.  This problem requires creative engineering solutions and clever architectures in order to compensate.
+\subsection{Task Planning Action Planning and Action Execution}
+The feedback loop from high-level planning to embodied action, while complicated and difficult in closed-looped simulation, is nearly intractable in a real-world deployment.  From remote command/response latency, to variable wind gusts, the real-world environment's unpredictable nature requires policies to be both robust and also quick to compensate for unforeseen anomalies and states.
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

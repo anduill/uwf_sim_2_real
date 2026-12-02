@@ -94,10 +94,11 @@ Embodied agent policies trained in simulations often result in poorly performing
 
 % You will start the body from this section; begin with the introduction and then follow the recommended structure in the final project instructions.
 \section{Introduction}
-Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.
+Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.  To make training more tractable, policies are often trained on simulations that make simplifications. These policies often fail to transfer and perform on physical hardware in a real environment \citep{uavVln}.  We will go through various reasons for this "gap" as well as strategies for shrinking, or compensating for, it.
 
 
 \section{Some Themes Pertaining to Difficulty with Sim2Real}
+
 \subsection{Visual Perception}
 Disparities in visual Perception\citep{uavVln}
 \subsection{Physical Dynamics}
@@ -108,6 +109,29 @@ The real world is very complex and very difficult to simulate in sufficient fide
 Complex reasoning systems often require substantial hardware to run and are not practical on some mobile platforms like a small drone or robot.  This problem requires creative engineering solutions and clever architectures in order to compensate.
 \subsection{Task Planning Action Planning and Action Execution}
 The feedback loop from high-level planning to embodied action, while complicated and difficult in closed-looped simulation, is nearly intractable in a real-world deployment.  From remote command/response latency, to variable wind gusts, the real-world environment's unpredictable nature requires policies to be both robust and also quick to compensate for unforeseen anomalies and states.
+
+\section{Details of Embodied}
+Details of embodied vs disembodied \citep{embodiedAiSurvey}
+\section{Embodied Agent Tasks}
+\begin{itemize}
+    \item Navigation
+    \begin{itemize}
+        \item \textbf{Image-goal navigation:} In \citep{wanderland} the authors provide an image of
+        the destination and the agent must navigate to the destination.
+        \item \textbf{Point navigation:} In \citep{simworldStudio}, point navigation
+        requires the embodied agent to navigate to a specific point in the environment.
+        \item \textbf{Object navigation:} In \citep{simworldStudio}, object navigation
+        asks the agent to navigate to an object category (e.g. "chair", "car", etc.).
+        \item \textbf{Vision-and-language navigation:} In \citep{embodiedAiSurvey}, VLN is split according to the demands of the instruction.  For example, it could be a single navigation, a navigation with interaction, or
+        several navigations in a sequence.
+    \end{itemize}
+    \item Asking and manipulating
+    \begin{itemize}
+        \item Sub-topic one
+        \item Sub-topic two
+    \end{itemize}
+\end{itemize}
+
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

@@ -1,3 +1,4 @@
+% !TEX TS-program = pdflatexmk
 \documentclass{article}
 \usepackage{arxiv}
 \usepackage[utf8]{inputenc}
@@ -84,16 +85,16 @@
 \begin{abstract}
 % TODO: Write 150--250 words. Explain the problem, survey scope, taxonomy,
 % primary comparative findings and open challenges. Do not invent results.
-Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increase robustness in real world deployments include utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity...); use of Multi-model Large Models (MLMs) and World Models (WMs) to leverage their perception, interaction and reasoning capabilities; use of statistical techniques for estimating the performance of policies in a real-world deployment by measuring correlated performance in a simulator; Automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will 1.) define the problem under discussion, 2.) delineate representative autonomous tasks for embodied agents, 3.) list metrics for measure embodied performance, 4.) discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, 5.) discuss ongoing challenges and possible directions for continuing inquiry. It's worth noting that Unmanned Aerial Vehicle (UAV) policies are particularly challenging.  The increased freedom of navigation, not to mention environmental challenges (such as wind), make embodied policy difficult to train and execute.  
+Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increased robustness in real world deployments include: utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity); use of Multi-model Large Models (MLMs) and World Models (WMs)  for improved perception, interaction and reasoning; use of statistical techniques for estimating the performance of policies in a real-world deployment by leveraging correlated performance in a simulator; automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will 1.) define various aspects of the simulation-to-real transition, 2.) delineate representative autonomous tasks for embodied agents, 3.) list metrics for measuring embodied performance, 4.) discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, 5.) discuss ongoing challenges and possible directions for continuing inquiry, 6.) briefly go over the specific challenges for Unmanned Aerial Vehicle (UAV) policies.
 \end{abstract}
-\keywords{sim-to-real transfer \and embodied agents \and domain randomization \and robot adaptation}
+\keywords{sim-to-real transfer \and embodied agents \and world models \and procedural environment generation \and unmanned aerial vehicles}
 
 \noindent\textbf{Supporting reference repository:} \url{https://github.com/anduill/uwf_sim_2_real}.
 % IMPORTANT: Replace this URL with the student's actual PUBLIC GitHub reference repository.
 
 % You will start the body from this section; begin with the introduction and then follow the recommended structure in the final project instructions.
 \section{Introduction}
-
+Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.
 
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}

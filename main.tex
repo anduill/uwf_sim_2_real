@@ -100,7 +100,10 @@ Embodied AI is characterized by its ability to "actively interact" with both vir
 \section{Some Themes Pertaining to Difficulty with Sim2Real}
 
 \subsection{Visual Perception}
-Disparities in visual Perception\citep{uavVln}
+Disparities in visual Perception\citep{uavVln}.  The variable nature of the real-world images introduces 
+significant discrepancies in such things as viewpoint, rotation, motion blurs, and resolution
+changes \citep{uavVln}.  This presents a persistent challenge for models trained on
+cleaner, often less diverse, simulated data \citep{aerialDialogNav}. 
 \subsection{Physical Dynamics}
 Disparities in Physical Dynamics\citep{uavVln}
 \subsection{Environmental Complexity}
@@ -131,7 +134,10 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
         \item Sub-topic two
     \end{itemize}
 \end{itemize}
-
+\section{Closing the Sim to Real Gap}
+\subsection{Cross training}
+Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize
+control policies for stabalization and point-point flight control.
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

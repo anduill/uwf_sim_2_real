@@ -126,11 +126,14 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
         \item \textbf{Object navigation:} In \citep{simworldStudio}, object navigation
         asks the agent to navigate to an object category (e.g. "chair", "car", etc.).
         \item \textbf{Vision-and-language navigation:} In \citep{embodiedAiSurvey}, VLN is split according to the demands of the instruction.  For example, it could be a single navigation, a navigation with interaction, or
-        several navigations in a sequence.
+        several navigations in a sequence.  For example, in \citep{aerovlaEccv}, a drone must navigate to an object (i.e. object navigation),
+        but the VLN execution is split up into smaller navigate-evaluate tasks.
+        \item \textbf{Continuous Navigation:} In this special case, navigation is thought of as a continous process.  For example, an airplane, in stable flight, is still moving even when not executing it's next steps.  The decision process can be thought of as a POMDP (partially observable Markov decision process)\citep[Section~2]{uavVln}. The tuple is $M = (S, A, T, R, \Omega, O)$.  S is the state space for the aircraft (i.e. 6 DoF (degrees of freedom)), $\Omega$ is the observation space (e.g. camera images, inertial measurements, etc.), A is the action space (e.g. throttle, pitch, yaw, roll), T is the transition function, R is the reward function, and O is the observation function.  It's important to note that $S$ includes the velocities in the 3 dimensions.  This captures the dynamic nature of aircraft flight.  
     \end{itemize}
     \item Asking and manipulating
     \begin{itemize}
-        \item Sub-topic one
+        \item \textbf{Embodied question answering:} The agent explores the environment until it can answer a question.  It must also decide
+        when it needs to stop \citep{embodiedAiSurvey}.
         \item Sub-topic two
     \end{itemize}
 \end{itemize}
@@ -138,6 +141,11 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
 \subsection{Cross training}
 Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize
 control policies for stabalization and point-point flight control.
+\subsection{Policy Splitting}
+While some approaches directly use high-level goals for training control-level policies, and others take a more modular approach \citep{embodiedAiSurvey}, the authors of \citep{aerovlaEccv} utilize the MLLM methodology to get the best of both worlds. In each step, an evaluator issues directional commands (e.g. "forward-right") based on the drones current bearing and the position of the object it's looking for. This method combines VLN splitting with object navigation methods.
+\subsection{Efficient Searching}
+In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
+in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

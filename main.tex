@@ -146,6 +146,10 @@ While some approaches directly use high-level goals for training control-level p
 \subsection{Efficient Searching}
 In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
 in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
+\subsection{Scenario Synthesis}
+\subsection{Falsification}
+\subsection{Statistical Support}
+
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
 \begin{itemize}

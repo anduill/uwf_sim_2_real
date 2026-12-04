@@ -132,11 +132,23 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
     \end{itemize}
     \item Asking and manipulating
     \begin{itemize}
-        \item \textbf{Embodied question answering:} The agent explores the environment until it can answer a question.  It must also decide
-        when it needs to stop \citep{embodiedAiSurvey}.
-        \item Sub-topic two
+        \item \textbf{Embodied question answering:} The agent explores the environment until it can answer a question.  It must also decide when it needs to stop \citep{embodiedAiSurvey}.
+        \item \textbf{Language-guided manipulation:} The agent manipulates an object (e.g. grasping and placing) based on a human instruction \citep{embodiedAiSurvey}.
+        \item \textbf{Contact-rich manipulation:} The agent performs dexterous tasks over longer periods of time that require consistent contact with the object.  (e.g. making a shipping label) \citep{groot}.
+        \item \textbf{Whole-body loco-manipulation:} The agent and human work together to perform a task.  (e.g. serving popcorn to a person) \citep{groot}.
+        \item \textbf{Deformable-oject manipulation:} In this kind of task, the agent handles a deformable object (e.g. a long rope) and tries to manipulate it to acheive a desired effect.  For example, a robot might try to fling a rope in order to hit a target \citep[Section~III]{real2sim2real}.
+    \end{itemize}
+    \item Deciding what to do
+    \begin{itemize}
+        \item \textbf{Task Planning and Action Planning:} Splitting up high-level goals from low-level embodied actions is useful for making training more tractable.  This is especially true for longer horizon tasks to prevent drift.  Policies need to take into acccount different granularities when making decisions \citep{embodiedAiSurvey}.
+        \item \textbf{Collaborative work under uncertainty:} In \citep{assumptionsToActions} a team of agents must work together to complete a task.  The can act themselves or use their turn to ask one of their team members for information.
+    \end{itemize}
+    \item Perception
+    \begin{itemize}
+        \item \textbf{Visual SLAM:}
     \end{itemize}
 \end{itemize}
+This is not an exhaustive list of tasks, but a representative sampling of the types of tasks that pertain to embodied agents.  There is overlap between some of them.  For instance, an agent may be asked (in human language) to navigate in order to reduce perception uncertainty.  This is a classic example of a task that requires a combination of navigation and perception \citet[Section~3]{lookAround}.
 \section{Closing the Sim to Real Gap}
 \subsection{Cross training}
 Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize

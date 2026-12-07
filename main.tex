@@ -128,7 +128,7 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
         \item \textbf{Vision-and-language navigation:} In \citep{embodiedAiSurvey}, VLN is split according to the demands of the instruction.  For example, it could be a single navigation, a navigation with interaction, or
         several navigations in a sequence.  For example, in \citep{aerovlaEccv}, a drone must navigate to an object (i.e. object navigation),
         but the VLN execution is split up into smaller navigate-evaluate tasks.
-        \item \textbf{Continuous Navigation:} In this special case, navigation is thought of as a continous process.  For example, an airplane, in stable flight, is still moving even when not executing it's next steps.  The decision process can be thought of as a POMDP (partially observable Markov decision process)\citep[Section~2]{uavVln}. The tuple is $M = (S, A, T, R, \Omega, O)$.  S is the state space for the aircraft (i.e. 6 DoF (degrees of freedom)), $\Omega$ is the observation space (e.g. camera images, inertial measurements, etc.), A is the action space (e.g. throttle, pitch, yaw, roll), T is the transition function, R is the reward function, and O is the observation function.  It's important to note that $S$ includes the velocities in the 3 dimensions.  This captures the dynamic nature of aircraft flight.  
+        \item \textbf{Continuous Navigation:} In this special case, navigation is thought of as a continous process.  For example, an airplane, in stable flight, is still moving even when not executing its next steps.  The decision process can be thought of as a POMDP (partially observable Markov decision process)\citep[Section~2]{uavVln}. The tuple is $M = (S, A, T, R, \Omega, O)$.  S is the state space for the aircraft (i.e. 6 DoF (degrees of freedom)), $\Omega$ is the observation space (e.g. camera images, inertial measurements, etc.), A is the action space (e.g. throttle, pitch, yaw, roll), T is the transition function, R is the reward function, and O is the observation function.  It's important to note that $S$ includes the velocities in the 3 dimensions.  This captures the dynamic nature of aircraft flight.  
     \end{itemize}
     \item Asking and manipulating
     \begin{itemize}
@@ -158,9 +158,70 @@ While some approaches directly use high-level goals for training control-level p
 \subsection{Efficient Searching}
 In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
 in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
-\subsection{Scenario Synthesis}
-\subsection{Falsification}
-\subsection{Statistical Support}
+\section{Embodied Metrics}
+\begin{itemize}
+    \item Navigation
+    \begin{itemize}
+        \item \textbf{Image-goal navigation:}
+        \begin{itemize}
+            \item \textbf{Navigation error (NE):} the Euclidean distance, in meters, from the stopping point to the place shown in the goal image. Lower is better \citep[Table~5]{wanderland}.
+            \item \textbf{Success rate (SR):} the fraction of episodes that stop within the success radius of that place \citep[Table~5]{wanderland}.
+            \item \textbf{Success weighted by path length (SPL):} a successful episode scores 1 only when its path is as short as the reference path. A longer path lowers the score \citep[Table~5]{wanderland}.
+            \item \textbf{Intervention rate (IR):} the rate of interventions during the episode. Lower is better \citep[Table~5]{wanderland}.
+        \end{itemize}
+        \item \textbf{Point navigation:}
+        \begin{itemize}
+            \item \textbf{NE, SR, SPL, and IR} on indoor and outdoor scenes in the Wanderland navigation benchmark \citep[Table~5]{wanderland}.
+            \item \textbf{SR, SPL, SoftSPL, and nDTW} on outdoor point navigation. SoftSPL gives partial credit for ending near the coordinate. nDTW measures how closely the flown path matches a reference path \citep[Section~3.2]{simworldStudio}.
+        \end{itemize}
+        \item \textbf{Object navigation:} \textbf{SR, SPL, SoftSPL, and nDTW}, with the goal defined as an object category rather than a coordinate \citep[Section~3.2]{simworldStudio}.
+        \item \textbf{Vision-and-language navigation:}
+        \begin{itemize}
+            \item \textbf{NE, SR, and SPL} for instruction-following, including indoor and outdoor scenes \citep[Table~5]{wanderland}.
+            \item \textbf{SR and SPL} on the aerial vision-and-dialog benchmark, reported separately for seen and unseen splits \citep{aerialDialogNav}.
+            \item \textbf{NE, SR, oracle success rate (OSR), and SPL} on TravelUAV. SR counts a stop within 20~m of the described target. OSR counts an episode if the aircraft entered that radius at any point, even when it did not stop there \citep[Section~IV.A]{aerovlaPlus}.
+        \end{itemize}
+        \item \textbf{Continuous navigation:}
+        \begin{itemize}
+            \item \textbf{SR, NE, OSR, and SPL} are the reported outcome scores for continuous aerial navigation \citep[Section~4]{uavVln}.
+            \item \textbf{Reward terms} inside the decision process: a large positive reward for stopping inside the goal radius, and small penalties for time and collisions. These shape training; they do not replace SR and SPL \citep[Section~2]{uavVln}.
+            \item \textbf{Real-flight SR and OSR:} success counts only when the model itself stops within 5~m horizontally. The same trials also report onboard latency, inference rate, and energy per request \citep[Section~VI]{aerovlaPlus}.
+        \end{itemize}
+    \end{itemize}
+    \item Asking and manipulating
+    \begin{itemize}
+        \item \textbf{Embodied question answering:} dataset-specific scores. EQA metrics are not shared across datasets, so one accuracy or success number does not transfer from one EQA benchmark to another \citep[Section~V.A]{embodiedAiSurvey}.
+        \item \textbf{Language-guided manipulation:} \textbf{success rate (SR)} and \textbf{task progress}, both on a 0--100 scale over repeated real-robot trials. Progress gives credit for completing part of an instructed manipulation when the trial is not a full success \citep[Section~3]{groot}.
+        \item \textbf{Contact-rich manipulation:} \textbf{SR} and \textbf{task progress} over repeated trials of longer contact tasks \citep[Section~3]{groot}.
+        \item \textbf{Whole-body loco-manipulation:} \textbf{SR} and \textbf{task progress} for the humanoid stack that selects a task, predicts a short whole-body motion, and executes it \citep[Section~3.5]{groot}.
+        \item \textbf{Deformable-object manipulation:} \textbf{median endpoint error}, as a percentage of cable length. For planar robot casting this is the distance from the cable's free end to the target after one swing \citep[Section~I]{real2sim2real}.
+    \end{itemize}
+    \item Deciding what to do
+    \begin{itemize}
+        \item \textbf{Task planning and action planning:}
+        \begin{itemize}
+            \item \textbf{Task-planning accuracy:} the fraction of high-level plans that are correct \citep[Section~VI.A]{embodiedAiSurvey}.
+            \item \textbf{Task-completion rate:} the fraction of episodes in which the low-level actions finish the task. A reported case of 96\% planning accuracy and 60\% completion separates these two scores \citep[Section~VI.B]{embodiedAiSurvey}.
+        \end{itemize}
+        \item \textbf{Collaborative work under uncertainty:}
+        \begin{itemize}
+            \item \textbf{Total steps} on C-WAH: the number of steps an agent team takes to finish the household subgoals. Fewer is better \citep[Section~5]{assumptionsToActions}.
+            \item \textbf{Token usage:} the total tokens consumed by the planners, used as the computational cost of deciding \citep[Section~5]{assumptionsToActions}.
+        \end{itemize}
+    \end{itemize}
+    \item Perception
+    \begin{itemize}
+        \item \textbf{Visual SLAM:}
+        \begin{itemize}
+            \item \textbf{Absolute trajectory error (ATE RMSE):} the error, in centimeters, between the estimated camera path and the true path \citep[Section~4]{gsslam}.
+            \item \textbf{PSNR, SSIM, and LPIPS:} how closely a rendered view matches a held-out real image. PSNR and SSIM are higher when the rendering is more faithful. LPIPS is lower when it looks closer to the real image \citep[Section~4]{gsslam}.
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+\section{Scenario Synthesis}
+\section{Falsification}
+\section{Statistical Support}
 
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}

@@ -145,7 +145,11 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
     \end{itemize}
     \item Perception
     \begin{itemize}
-        \item \textbf{Visual SLAM:}
+        \item \textbf{Simultaneous Localization and Mapping (SLAM):}
+        A camera, or other sensor (e.g. LiDAR, Radar, etc.) moves through an unfamiliar environment.  At each step, it has to estimate its own pose in the 
+        environment and extend the map \citep[Section~IV.A.1]{embodiedAiSurvey}.  A better pose estimate, makes the extension of the map more accurate, and a better map makes the next pose easier to estimate.  SLAM is absolutely critical for embodied agents to perform well in real-world deployments.  It's a key component of perception, navigation and interaction.
+        \item \textbf{Spatial Relations:}
+        Spatial relations ask how a marked region sits relative to the drone or to another region in an image \citep[Fig.~1]{spatialUav}.  In some ways, this can be considered a sub-task of SLAM.  SLAM mostly pertains to the agents orientation with respect to the environment.  However, in some cases, it's important to know how objects and regions are related to each other in an environment.  For example, we may ask an agent to navigate to an object that is next to some other object.
     \end{itemize}
 \end{itemize}
 This is not an exhaustive list of tasks, but a representative sampling of the types of tasks that pertain to embodied agents.  There is overlap between some of them.  For instance, an agent may be asked (in human language) to navigate in order to reduce perception uncertainty.  This is a classic example of a task that requires a combination of navigation and perception \citep[Section~3]{lookAround}.
@@ -174,7 +178,7 @@ In order to property evaluate policy performance on embodied tasks, the communit
             \item \textbf{Oracle success rate (OSR):} The fraction of episodes that stop within the success radius of that place \citep[Table~5]{wanderland}.  It's called an "oracle" because we know how close the agent got to the goal- -regardless of whether or not it stopped there.  For example, if the agent flew past the goal, but got within the radius, it would be counted as a success for OSR.
             \item \textbf{nDTW:} The normalized dynamic time warping distance between the flown path and the reference path \citep[Section~3.2]{simworldStudio}.  The further away from the reference path, the closer to 0 it scores: $\mathrm{nDTW} = \frac{1}{N}\sum_{i=1}^{N}\exp\left(-\frac{\mathrm{DTW}(P_i,P_i^*)}{\eta\,|P_i^*|}\right)$.  Where $P_i^*$ is the reference path, $P_i$ is the flown path, and $\eta$ is a scaling factor.
         \end{itemize}
-        \item \textbf{Suplemental Navigation Measurments:}
+        \item \textbf{Suplemental Navigation Measurements:}
         \begin{itemize}            
             \item \textbf{Reward terms} Inside the decision process: a large positive reward for stopping inside the goal radius, and small penalties for time and collisions. These shape training; they do not replace SR and SPL \citep[Section~2]{uavVln}.
             \item \textbf{Real-flight SR and OSR:} Success counts only when the model itself stops within 5~m horizontally. The same trials also report onboard latency, inference rate, and energy per request \citep[Section~VI]{aerovlaPlus}.
@@ -183,7 +187,7 @@ In order to property evaluate policy performance on embodied tasks, the communit
     \item Asking and manipulating
     \begin{itemize}
         \item \textbf{Embodied question answering (EQA):} Dataset-specific scores. An embodied agent must explore the environment to answer a question.\citep[Section~V.A]{embodiedAiSurvey}.
-        \item \textbf{Language-guided manipulation:} \textbf{success rate (SR)} and \textbf{task progress}, both on a 0--100 scale over repeated real-robot trials. Progress gives credit for completing part of an instructed manipulation when the trial is not a full success \citep[Section~3]{groot}.
+        \item \textbf{Language-guided manipulation:} \textbf{Success rate (SR)} and \textbf{task progress} over repeated real-robot trials. Progress gives credit for completing part of an instructed manipulation when the trial is not a full success \citep[Section~3]{groot}.
         \item \textbf{Contact-rich manipulation:} \textbf{SR} and \textbf{task progress} over repeated trials of longer contact tasks \citep[Section~3]{groot}.
         \item \textbf{Whole-body loco-manipulation:} \textbf{SR} and \textbf{task progress} for the humanoid stack that selects a task, predicts a short whole-body motion, and executes it \citep[Section~3.5]{groot}.
     \end{itemize}
@@ -191,21 +195,31 @@ In order to property evaluate policy performance on embodied tasks, the communit
     \begin{itemize}
         \item \textbf{Task planning and action planning:}
         \begin{itemize}
-            \item \textbf{Task-planning accuracy:} the fraction of high-level plans that are correct \citep[Section~VI.A]{embodiedAiSurvey}.
-            \item \textbf{Task-completion rate:} the fraction of episodes in which the low-level actions finish the task. A reported case of 96\% planning accuracy and 60\% completion separates these two scores \citep[Section~VI.B]{embodiedAiSurvey}.
+            \item \textbf{Task-planning accuracy:} The fraction of high-level plans that are correct \citep[Section~VI.A]{embodiedAiSurvey}.
+            \item \textbf{Task-completion rate:} The fraction of episodes in which the low-level actions finish the task. A reported case of 96\% planning accuracy and 60\% completion separates these two scores \citep[Section~VI.B]{embodiedAiSurvey}.
         \end{itemize}
         \item \textbf{Collaborative work under uncertainty:}
         \begin{itemize}
-            \item \textbf{Total steps} on C-WAH: the number of steps an agent team takes to finish the household subgoals. Fewer is better \citep[Section~5]{assumptionsToActions}.
-            \item \textbf{Token usage:} the total tokens consumed by the planners, used as the computational cost of deciding \citep[Section~5]{assumptionsToActions}.
+            \item \textbf{Total steps:} On C-WAH: the number of steps an agent team takes to finish the household subgoals. Fewer is better \citep[Section~5]{assumptionsToActions}.
+            \item \textbf{Token usage:} The total tokens consumed by the planners, used as the computational cost of deciding \citep[Section~5]{assumptionsToActions}.
         \end{itemize}
     \end{itemize}
     \item Perception
     \begin{itemize}
-        \item \textbf{Visual SLAM:}
+        \item \textbf{Simultaneous Localization and Mapping (SLAM):}
         \begin{itemize}
-            \item \textbf{Absolute trajectory error (ATE RMSE):} the error, in centimeters, between the estimated camera path and the true path \citep[Section~4]{gsslam}.
-            \item \textbf{PSNR, SSIM, and LPIPS:} how closely a rendered view matches a held-out real image. PSNR and SSIM are higher when the rendering is more faithful. LPIPS is lower when it looks closer to the real image \citep[Section~4]{gsslam}.
+            \item \textbf{Absolute trajectory error (ATE RMSE):} the error, in centimeters, between the estimated camera path and the true path \citep[Section~4]{gsslam}.  That is, this is a measurement of where the system thinks it went and where it actually went.
+            \item \textbf{Relative pose error (RPE):} the drift in the camera's own motion. Over a fixed time interval, it is the difference between the estimated change in pose and the true change in pose \citep[Section~VII.A]{rgbdSlam}.
+            \item \textbf{PSNR:} Peak signal-to-noise ratio. GS-SLAM compares a rendered view with a held-out real image, and a higher value means the rendering agrees more closely with that image \citep[Section~4]{gsslam}.
+            \item \textbf{SSIM:} Structural similarity index. It compares the local brightness, contrast, and structure of two images, and a higher value means the images agree more \citep{ssim}.
+            \item \textbf{LPIPS:} Learned perceptual image patch similarity. It is a distance between two images in a neural network's features, and a lower value means they look more alike \citep{lpips}.
+        \end{itemize}
+        \item \textbf{Spatial Relations:}
+        Spatial relations ask how a marked region sits relative to the drone or to another region in an image \citep[Fig.~1]{spatialUav}.
+        \begin{itemize}
+            \item \textbf{Direction and distance labels:} clock directions and closer-or-farther choices are scored by an exact match with the ground-truth label \citep[Section~IV]{spatialUav}.
+            \item \textbf{Heading error:} for a camera transformation, the circular difference in degrees between the predicted heading offset and the true offset \citep[Section~IV]{spatialUav}.
+            \item \textbf{Translation error:} the absolute difference, in meters, between the predicted relative translation and the true translation \citep[Section~IV]{spatialUav}.
         \end{itemize}
     \end{itemize}
 \end{itemize}

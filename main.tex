@@ -153,15 +153,6 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
     \end{itemize}
 \end{itemize}
 This is not an exhaustive list of tasks, but a representative sampling of the types of tasks that pertain to embodied agents.  There is overlap between some of them.  For instance, an agent may be asked (in human language) to navigate in order to reduce perception uncertainty.  This is a classic example of a task that requires a combination of navigation and perception \citep[Section~3]{lookAround}.
-\section{Closing the Sim to Real Gap}
-\subsection{Cross training}
-Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize
-control policies for stabalization and point-point flight control.
-\subsection{Policy Splitting}
-While some approaches directly use high-level goals for training control-level policies, and others take a more modular approach \citep{embodiedAiSurvey}, the authors of \citep{aerovlaEccv} utilize the MLLM methodology to get the best of both worlds. In each step, an evaluator issues directional commands (e.g. "forward-right") based on the drones current bearing and the position of the object it's looking for. This method combines VLN splitting with object navigation methods.
-\subsection{Efficient Searching}
-In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
-in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
 \section{Embodied Metrics and Evaluation}
 In order to property evaluate policy performance on embodied tasks, the community has developed a variety of metrics.  Some representative metrics are listed below.
 \begin{itemize}
@@ -208,14 +199,13 @@ In order to property evaluate policy performance on embodied tasks, the communit
     \begin{itemize}
         \item \textbf{Simultaneous Localization and Mapping (SLAM):}
         \begin{itemize}
-            \item \textbf{Absolute trajectory error (ATE RMSE):} the error, in centimeters, between the estimated camera path and the true path \citep[Section~4]{gsslam}.  That is, this is a measurement of where the system thinks it went and where it actually went.
+            \item \textbf{Absolute trajectory error (ATE RMSE):} the error, in centimeters, between the estimated camera path and the true path \citep[Section~4]{gsslam}.  That is, this is a measurement of where the agent thinks it went and where it actually went.
             \item \textbf{Relative pose error (RPE):} the drift in the camera's own motion. Over a fixed time interval, it is the difference between the estimated change in pose and the true change in pose \citep[Section~VII.A]{rgbdSlam}.
             \item \textbf{PSNR:} Peak signal-to-noise ratio. GS-SLAM compares a rendered view with a held-out real image, and a higher value means the rendering agrees more closely with that image \citep[Section~4]{gsslam}.
             \item \textbf{SSIM:} Structural similarity index. It compares the local brightness, contrast, and structure of two images, and a higher value means the images agree more \citep{ssim}.
             \item \textbf{LPIPS:} Learned perceptual image patch similarity. It is a distance between two images in a neural network's features, and a lower value means they look more alike \citep{lpips}.
         \end{itemize}
         \item \textbf{Spatial Relations:}
-        Spatial relations ask how a marked region sits relative to the drone or to another region in an image \citep[Fig.~1]{spatialUav}.
         \begin{itemize}
             \item \textbf{Direction and distance labels:} clock directions and closer-or-farther choices are scored by an exact match with the ground-truth label \citep[Section~IV]{spatialUav}.
             \item \textbf{Heading error:} for a camera transformation, the circular difference in degrees between the predicted heading offset and the true offset \citep[Section~IV]{spatialUav}.
@@ -223,7 +213,15 @@ In order to property evaluate policy performance on embodied tasks, the communit
         \end{itemize}
     \end{itemize}
 \end{itemize}
-
+\section{Closing the Sim to Real Gap}
+\subsection{Cross training}
+Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize
+control policies for stabalization and point-point flight control.
+\subsection{Policy Splitting}
+While some approaches directly use high-level goals for training control-level policies, and others take a more modular approach \citep{embodiedAiSurvey}, the authors of \citep{aerovlaEccv} utilize the MLLM methodology to get the best of both worlds. In each step, an evaluator issues directional commands (e.g. "forward-right") based on the drones current bearing and the position of the object it's looking for. This method combines VLN splitting with object navigation methods.
+\subsection{Efficient Searching}
+In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
+in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
 \section{Scenario Synthesis}
 \section{Falsification}
 \section{Statistical Support}

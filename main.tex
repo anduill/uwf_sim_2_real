@@ -274,6 +274,21 @@ Seo et al. use the same step count and also report token usage as the cost of de
 
 \subsection{Perception}
 Perception is a pre-step to many of the tasks above.  In order to navigate, the agent must perceive its environment.  In order to ask and manipulate, the agent must perceive the objects it is interacting with.  In order to decide what to do, the agent must perceive the environment and it's place in it (e.g. SLAM).  In order to perceive, the agent must use its sensors to observe the environment.  This is a challenging task because the environment is often complex and the sensors are often noisy.  This is especially true in a real-world deployment where the agent may be operating in an environment with a high degree of variability in both its own hardware and the environment itself.
+
+
+For example, pursuant to a general policy that works well in many situations, Jayaraman and Grauman evaluate a looking policy on SUN360 panoramas and ModelNet objects \citep[Section~4.1]{lookAround}.
+The full scene is known to the benchmark, but the agent sees only one limited view at a time and must choose where to look next.
+It is scored by how well it can fill in the views it has not seen \citep[Table~1]{lookAround}.
+That looking behavior is trained to reduce uncertainty about the unseen scene, rather than to solve a named task such as recognizing a chair.
+Section 3.4 then asks whether those same looks help a recognizer on object categories the looking policy never saw \citep[Section~3.4]{lookAround}.
+
+In another benchmark, \citep{dualCognition}, the authors not only evaluate a policy on its ability to understand its own relative postion to objects in the environment, but also on a more cognitive understanding tasks.  For example,
+in addition to asking what the aircrafts position is relative to a landmark, the benchmark might ask "how visible is the landmark?".  This can aid in understanding how far away a landmark is and whether or not the drone should move closer to it.
+
+Other preception goals pertain to understanding how objects relate to each other in an environment.  For example, Das et al. require an agent to relate a room and its objects, including objects that are not visible together \citep{eqa}.
+As an example of using context to aid in the overall task, Wang et al. give the drone an object description plus assistant guidance at several levels of detail, and score whether that guidance helps it reach the object \citep{travelUav}.
+
+
 \section{Scenario Synthesis}
 Real to sim to real is an example of using realworld data to train a simulator which is then applied to the real world \citep{real2sim2real}.
 \section{Falsification}

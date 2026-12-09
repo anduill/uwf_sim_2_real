@@ -266,11 +266,14 @@ benchmark because it measures a policy's ability to contend with highly complex 
 There are a myriad of ways that an agent can act in an environment.  For example, a large/heavy robot may expend valuable energy moving to a location.
 Likewise, in a multi-agent setting, even communication could be costly.  Edge deployments are especially challenging because of the limited resources.
 
-In this benchmark \citep{coela}, two agents share a house and a list of subgoals, such as preparing a meal, but each sees only part of the rooms.
+In Communicative Watch-And-Help (C-WAH) \citep{coela}, two agents share a house and a list of subgoals, such as preparing a meal, but each sees only part of the rooms.
 On its turn an agent may move and act, or spend the turn sending a message.
-Zhang et al. build the episodes in VirtualHome and score how many steps the team needs to finish.
+Zhang et al. build the episodes in VirtualHome-Social and score the team by the average number of steps needed to finish.
+Fewer steps is better.
+Seo et al. use the same step count and also report token usage as the cost of deciding \citep[Section~5]{assumptionsToActions}.
 
 \subsection{Perception}
+Perception is a pre-step to many of the tasks above.  In order to navigate, the agent must perceive its environment.  In order to ask and manipulate, the agent must perceive the objects it is interacting with.  In order to decide what to do, the agent must perceive the environment and it's place in it (e.g. SLAM).  In order to perceive, the agent must use its sensors to observe the environment.  This is a challenging task because the environment is often complex and the sensors are often noisy.  This is especially true in a real-world deployment where the agent may be operating in an environment with a high degree of variability in both its own hardware and the environment itself.
 \section{Scenario Synthesis}
 Real to sim to real is an example of using realworld data to train a simulator which is then applied to the real world \citep{real2sim2real}.
 \section{Falsification}

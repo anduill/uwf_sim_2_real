@@ -222,7 +222,30 @@ While some approaches directly use high-level goals for training control-level p
 \subsection{Efficient Searching}
 In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
 in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
+
+\section{Benchmarks and Datasets}
+\subsection{Navigation}
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/austincad-3d.jpg}
+    \caption{A cutaway matterport3d reconstruction of a building-scale scene. Indoor rooms and an outdoor court are captured in one 3D model \citep{matterport3d}.}
+    \label{fig:building-scan}
+\end{figure}
+In room-to-room, human writers describe paths through real Matterport3D \citep{matterport3d} building scans.  Unlike a simulator, this dataset is derived from the real world and may be able to capture a bit more of the real-world variability \citep{r2r}. Figure~\ref{fig:building-scan} shows a cutaway reconstruction of a building-scale scene from a Matterport3D scan.  The agent must follow a navigational graph through the environment.  At each node in the graph, the agent
+is shown a panoramic view and must follow instructions to the described place.  The agent is scored on navigation error, success rate, and success weighted by path length.
+
+In \citep{vlnCe}, the authors remove the panorama view used in Room-to-Room and replace it with a continuous Matterport3D mesh inside Habitat \citep{habitat}.  The perspective is a forward view and the agent moves in short steps.  Like Room-to-Room, the agent is scored on navigation error, success rate, and success weighted by path length.
+
+Anderson et al. separate navigation by what the goal is. Point-goal is a coordinate; Object-goal is any instance of a category, such as a refrigerator; Area-goal is a kind of place, such as a kitchen \citep{navEval}.
+
+Batra et al. develop object-goal navigation as its own benchmark: the agent starts at a random pose in an unexplored scene and must find the category \citep{objectNav}.  This particular benchmark addresses not only the difficulty of category recognition tasks but also challenging SLAM tasks.  Sometimes policies trained in simulations overfit to the environment.
+
+
+\subsection{Asking and manipulating}
+\subsection{Deciding what to do}
+\subsection{Perception}
 \section{Scenario Synthesis}
+Real to sim to real is an example of using realworld data to train a simulator which is then applied to the real world \citep{real2sim2real}.
 \section{Falsification}
 \section{Statistical Support}
 

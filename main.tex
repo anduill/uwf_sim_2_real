@@ -85,7 +85,7 @@
 \begin{abstract}
 % TODO: Write 150--250 words. Explain the problem, survey scope, taxonomy,
 % primary comparative findings and open challenges. Do not invent results.
-Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increased robustness in real world deployments include: utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity); use of Multi-modal Large Models (MLMs) and World Models (WMs)  for improved perception, interaction and reasoning; use of statistical techniques for estimating the performance of policies in a real-world deployment by leveraging correlated performance in a simulator; automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will 1.) Define various aspects of the simulation-to-real transition, 2.) Delineate representative autonomous tasks for embodied agents, 3.) List metrics for measuring embodied performance, 4.) Discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, 5.) Discuss ongoing challenges and possible directions for continuing inquiry, 6.) Briefly go over the specific challenges for Unmanned Aerial Vehicle (UAV) policies.
+Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increased robustness in real world deployments include: utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity); use of Multi-modal Large Models (MLMs) and World Models (WMs)  for improved perception, interaction and reasoning; use of statistical techniques for estimating the performance of policies in a real-world deployment by leveraging correlated performance in a simulator; automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will \textbf{1.)} Define various aspects of the simulation-to-real transition, \textbf{2.)} Delineate representative autonomous tasks for embodied agents, \textbf{3.)} List metrics for measuring embodied performance, \textbf{4.)} Discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, \textbf{5.)} Discuss ongoing challenges and possible directions for continuing inquiry, \textbf{6.)} Briefly go over the specific challenges for Unmanned Aerial Vehicle (UAV) policies.
 \end{abstract}
 \keywords{sim-to-real transfer \and embodied agents \and world models \and procedural environment generation \and unmanned aerial vehicles}
 
@@ -97,15 +97,15 @@ Embodied agent policies trained in simulations often result in poorly performing
 Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as Amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.  To make training more tractable, policies are often trained on simulations that make simplifications. These policies often fail to transfer and perform on physical hardware in a real environment \citep{uavVln}.  We will go through various reasons for this "gap" as well as strategies for shrinking, or compensating for, it.  These strategies introduce mechanisms, abstractions, and data that (in one way or another) account for one or more aspects of the complexity of the real world.  One of the themes that quickly becomes apparent, is that the more complexity accounted for (in the environment), in either training protocols or processing, the more resources/complexity are required for the system.  In crossing the sim-to-real gap, what we are really looking for is a combination of application, hardware, abstraction, architecture, training protocol, data, and evaluation methodologies that effect useful embodied systems.  For example, designing an embodied drone flight control system built upon a frontier model is not feasible due to the hardware requirements.  Chen et al. name efficient deployment of large models on resource-constrained aircraft as one of the main barriers to real flights. Their breakdown of the sim-to-real gap is visual difference, dynamics mismatch, and environmental complexity \citep[Sections~5 and~6]{uavVln}. Likewise, it's not feasible to exhaustively train/test a policy on every possible variability in the real world.  Luo et al. state the testing limit directly: comprehensive real-world tests are prohibitively expensive, and collecting enough real trials for a high-confidence estimate is often infeasible \citep{sim2val}.  The size of the space for finding such systems is quite immense and being able to efficiently search this space is the real challenge.
 
 
-\section{Some Themes Pertaining to Difficulty with Sim2Real}
+\section{From Simulation to the Real World}
+While not the only way to break down the various aspects of transitioning a policy from a simulation to a real world deployment, the following capture major dimensions along which policies often fail when deployed/tested on hardware.
 
 \subsection{Visual Perception}
-Disparities in visual Perception\citep{uavVln}.  The variable nature of the real-world images introduces 
+Visual Perception, a fundamental building block for embodied policies, is challenged in the transistion from simulator to the real world\citep{uavVln}.  The variable nature of the real-world images introduces 
 significant discrepancies in such things as viewpoint, rotation, motion blurs, and resolution
-changes \citep{uavVln}.  This presents a persistent challenge for models trained on
-cleaner, often less diverse, simulated data \citep{aerialDialogNav}. 
+changes \citep{uavVln}.  For example, light refecting off of bodies of water, or other reflective surfaces, introduce disorienting stimulus to RBG sensors \citep{droneTestingPipeline}.  Policies trained on cleaner simulation data have trouble on even this relatively low-level task \citep{uavVln}.
 \subsection{Physical Dynamics}
-Disparities in Physical Dynamics\citep{uavVln}
+When policies are deployed on physical hardware, despite the accuracy of a digital-twin, there are always differences in how the systems behave.  Signal latency, weight, sensor reliability, motor control systems...etc introduce variability that is difficult to account for and even more difficult to model \citep[Section~VII, Fig.~11]{embodiedAiSurvey}.  Accounting for the various idiosyncrasies of various hardware systems may help mitigate this (i.e. system IDs)\citep[Section~VII, Fig.~11]{embodiedAiSurvey}.
 \subsection{Environmental Complexity}
 The real world is very complex and very difficult to simulate in sufficient fidelity to account for every scenario \citep{uavVln}.  In Wanderland, a LiDAR-inertial-visual (LIV) SLAM system is used to fuse complementary sensor streams and produce metric-scale point clouds and highly accurate camera poses \citep{wanderland} (real-to-sim framework \citep{embodiedAiSurvey}).  One of most effective real-to-sim techniques is Gaussian Splatting.  For example, in \citep{gsslam} the scene is represented as 3D Gaussians with differentiable splatting, so mapping and tracking stay both fast and photo-realistic.
 \subsection{Deployment considerations}
@@ -175,19 +175,19 @@ In order to property evaluate policy performance on embodied tasks, the communit
             \item \textbf{Real-flight SR and OSR:} Success counts only when the model itself stops within 5~m horizontally. The same trials also report onboard latency, inference rate, and energy per request \citep[Section~VI]{aerovlaPlus}.
         \end{itemize}
     \end{itemize}
-    \item Asking and manipulating
+    \item \textbf{Asking and manipulating}
     \begin{itemize}
         \item \textbf{Embodied question answering (EQA):} Dataset-specific scores. An embodied agent must explore the environment to answer a question.\citep[Section~V.A]{embodiedAiSurvey}.
         \item \textbf{Language-guided manipulation:} \textbf{Success rate (SR)} and \textbf{task progress} over repeated real-robot trials. Progress gives credit for completing part of an instructed manipulation when the trial is not a full success \citep[Section~3]{groot}.
         \item \textbf{Contact-rich manipulation:} \textbf{SR} and \textbf{task progress} over repeated trials of longer contact tasks \citep[Section~3]{groot}.
         \item \textbf{Whole-body loco-manipulation:} \textbf{SR} and \textbf{task progress} for the humanoid stack that selects a task, predicts a short whole-body motion, and executes it \citep[Section~3.5]{groot}.
     \end{itemize}
-    \item Deciding what to do
+    \item \textbf{Deciding what to do}
     \begin{itemize}
         \item \textbf{Task planning and action planning:}
         \begin{itemize}
             \item \textbf{Task-planning accuracy:} The fraction of high-level plans that are correct \citep[Section~VI.A]{embodiedAiSurvey}.
-            \item \textbf{Task-completion rate:} The fraction of episodes in which the low-level actions finish the task. A reported case of 96\% planning accuracy and 60\% completion separates these two scores \citep[Section~VI.B]{embodiedAiSurvey}.
+            \item \textbf{Task-completion rate:} The fraction of episodes in which the low-level actions finish the task \citep[Section~VI.B]{embodiedAiSurvey}.
         \end{itemize}
         \item \textbf{Collaborative work under uncertainty:}
         \begin{itemize}
@@ -195,7 +195,7 @@ In order to property evaluate policy performance on embodied tasks, the communit
             \item \textbf{Token usage:} The total tokens consumed by the planners, used as the computational cost of deciding \citep[Section~5]{assumptionsToActions}.
         \end{itemize}
     \end{itemize}
-    \item Perception
+    \item \textbf{Perception}
     \begin{itemize}
         \item \textbf{Simultaneous Localization and Mapping (SLAM):}
         \begin{itemize}
@@ -214,6 +214,7 @@ In order to property evaluate policy performance on embodied tasks, the communit
     \end{itemize}
 \end{itemize}
 \section{Benchmarks and Datasets}
+Benchmarks and datasets are the first hurdles in the simulation-to-real transition.  As stand-ins for evaluating the effectiveness of a policy in the real world, their job is to measure performance on representative tasks.  Some of these tasks are more granular (e.g. object detection, grasping/manipulation) and some are higher level (e.g. a VLN task like "navigate the city to find the blue car that is next to a red car.").  The following subsections delineate a few representative benchmarks for each task type.
 \subsection{Navigation}
 \begin{figure}[ht]
     \centering

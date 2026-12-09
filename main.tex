@@ -85,7 +85,7 @@
 \begin{abstract}
 % TODO: Write 150--250 words. Explain the problem, survey scope, taxonomy,
 % primary comparative findings and open challenges. Do not invent results.
-Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increased robustness in real world deployments include: utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity); use of Multi-model Large Models (MLMs) and World Models (WMs)  for improved perception, interaction and reasoning; use of statistical techniques for estimating the performance of policies in a real-world deployment by leveraging correlated performance in a simulator; automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will 1.) define various aspects of the simulation-to-real transition, 2.) delineate representative autonomous tasks for embodied agents, 3.) list metrics for measuring embodied performance, 4.) discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, 5.) discuss ongoing challenges and possible directions for continuing inquiry, 6.) briefly go over the specific challenges for Unmanned Aerial Vehicle (UAV) policies.
+Embodied agent policies trained in simulations often result in poorly performing policies in real world circumstances.  Various approaches for training (or cross training) policies to effect increased robustness in real world deployments include: utilizing more realistic simulators (e.g. realistic physics, more representative simulation fidelity); use of Multi-modal Large Models (MLMs) and World Models (WMs)  for improved perception, interaction and reasoning; use of statistical techniques for estimating the performance of policies in a real-world deployment by leveraging correlated performance in a simulator; automated \& procedural environment synthesis to dynamically create a variety of scenarios for training and testing; use of falsification to identify corner cases where policies fail.  In this survey, we will examine various methods, benchmarks, datasets, and metrics used to bridge (and measure) the performance gap between a simulation and a real-world deployment.  In this analysis we will 1.) Define various aspects of the simulation-to-real transition, 2.) Delineate representative autonomous tasks for embodied agents, 3.) List metrics for measuring embodied performance, 4.) Discuss state-of-the-art paradigms, methods and datasets for bridging the sim-to-real gap, 5.) Discuss ongoing challenges and possible directions for continuing inquiry, 6.) Briefly go over the specific challenges for Unmanned Aerial Vehicle (UAV) policies.
 \end{abstract}
 \keywords{sim-to-real transfer \and embodied agents \and world models \and procedural environment generation \and unmanned aerial vehicles}
 
@@ -94,7 +94,7 @@ Embodied agent policies trained in simulations often result in poorly performing
 
 % You will start the body from this section; begin with the introduction and then follow the recommended structure in the final project instructions.
 \section{Introduction}
-Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.  To make training more tractable, policies are often trained on simulations that make simplifications. These policies often fail to transfer and perform on physical hardware in a real environment \citep{uavVln}.  We will go through various reasons for this "gap" as well as strategies for shrinking, or compensating for, it.
+Embodied AI is characterized by its ability to "actively interact" with both virtual and physical environments, rather than passively processing information \citep{embodiedAiSurvey}.  Uses for embodied AI include medical applications, industrial robots such as Amazon's factory systems, UAV automated navigation, household robots for daily tasks, elder-care robots, and many others.  To make training more tractable, policies are often trained on simulations that make simplifications. These policies often fail to transfer and perform on physical hardware in a real environment \citep{uavVln}.  We will go through various reasons for this "gap" as well as strategies for shrinking, or compensating for, it.  These strategies introduce mechanisms, abstractions, and data that (in one way or another) account for one or more aspects of the complexity of the real world.  One of the themes that quickly becomes apparent, is that the more complexity accounted for (in the environment), in either training protocols or processing, the more resources/complexity are required for the system.  In crossing the sim-to-real gap, what we are really looking for is a combination of application, hardware, abstraction, architecture, training protocol, data, and evaluation methodologies that effect useful embodied systems.  For example, designing an embodied drone flight control system built upon a frontier model is not feasible due to the hardware requirements.  Chen et al. name efficient deployment of large models on resource-constrained aircraft as one of the main barriers to real flights. Their breakdown of the sim-to-real gap is visual difference, dynamics mismatch, and environmental complexity \citep[Sections~5 and~6]{uavVln}. Likewise, it's not feasible to exhaustively train/test a policy on every possible variability in the real world.  Luo et al. state the testing limit directly: comprehensive real-world tests are prohibitively expensive, and collecting enough real trials for a high-confidence estimate is often infeasible \citep{sim2val}.  The size of the space for finding such systems is quite immense and being able to efficiently search this space is the real challenge.
 
 
 \section{Some Themes Pertaining to Difficulty with Sim2Real}
@@ -136,11 +136,11 @@ Details of embodied vs disembodied \citep{embodiedAiSurvey}
         \item \textbf{Language-guided manipulation:} The agent manipulates an object (e.g. grasping and placing) based on a human instruction \citep{embodiedAiSurvey}.
         \item \textbf{Contact-rich manipulation:} The agent performs dexterous tasks over longer periods of time that require consistent contact with the object.  (e.g. making a shipping label) \citep{groot}.
         \item \textbf{Whole-body loco-manipulation:} The agent and human work together to perform a task.  (e.g. serving popcorn to a person) \citep{groot}.
-        \item \textbf{Deformable-oject manipulation:} In this kind of task, the agent handles a deformable object (e.g. a long rope) and tries to manipulate it to acheive a desired effect.  For example, a robot might try to fling a rope in order to hit a target \citep[Section~III]{real2sim2real}.
+        \item \textbf{Deformable-object manipulation:} In this kind of task, the agent handles a deformable object (e.g. a long rope) and tries to manipulate it to achieve a desired effect.  For example, a robot might try to fling a rope in order to hit a target \citep[Section~III]{real2sim2real}.
     \end{itemize}
     \item Deciding what to do
     \begin{itemize}
-        \item \textbf{Task Planning and Action Planning:} Splitting up high-level goals from low-level embodied actions is useful for making training more tractable.  This is especially true for longer horizon tasks to prevent drift.  Policies can take into acccount different granularities when making decisions and executing low-level actions \citep{embodiedAiSurvey}.
+        \item \textbf{Task Planning and Action Planning:} Splitting up high-level goals from low-level embodied actions is useful for making training more tractable.  This is especially true for longer horizon tasks to prevent drift.  Policies can take into account different granularities when making decisions and executing low-level actions \citep{embodiedAiSurvey}.
         \item \textbf{Collaborative work under uncertainty:} In \citep{assumptionsToActions} a team of agents must work together to complete a task.  They can act themselves or use their turn to ask one of their team members for information.
     \end{itemize}
     \item Perception
@@ -157,7 +157,7 @@ This is not an exhaustive list of tasks, but a representative sampling of the ty
 In order to property evaluate policy performance on embodied tasks, the community has developed a variety of metrics.  Some representative metrics are listed below.
 \begin{itemize}
     \item \textbf{Navigation}
-    Navigation, is conceptually straightforward; we want to measure how efficiently the policy guides a device/vehicle from one location to another.  This does not preclude other policy goals such as surveillance, exploration or other embodied tasks like interation with objects in the environment.  In fact navigation efficiency is commonly quite important for accomplishing other tasks.  This is especially important for a real-world deployment because the less time it takes for a vehicle to navigate to important locations, the less energy it consumes.
+    Navigation, is conceptually straightforward; we want to measure how efficiently the policy guides a device/vehicle from one location to another.  This does not preclude other policy goals such as surveillance, exploration or other embodied tasks like interaction with objects in the environment.  In fact navigation efficiency is commonly quite important for accomplishing other tasks.  This is especially important for a real-world deployment because the less time it takes for a vehicle to navigate to important locations, the less energy it consumes.
     \begin{itemize}
         \item \textbf{General Navigation Metrics:}
         \begin{itemize}
@@ -240,8 +240,8 @@ of guidance information to locate objects- -simulating a more realistic assistan
 
 \subsection{Asking and manipulating}
 Das et al. place an agent at a random point in a synthetic house and ask a question such as the color or location of an object.
-The agent must look around and decide when it has seen enough to answer \citep{eqa}.  This type of benchmark tests the policy's abilitly to
-not only navigate, but also to plan and efficiently search an environment.  Additionally, the implict requirement for the agent to measure its own
+The agent must look around and decide when it has seen enough to answer \citep{eqa}.  This type of benchmark tests the policy's ability to
+not only navigate, but also to plan and efficiently search an environment.  Additionally, the implicit requirement for the agent to measure its own
 confidence, is pursuant to a policy operating in a real environment; it's not feasible to know everything, so a good policy should understand when it knows enough.
 
 In ALFRED, each episode is a household directive, such as rinsing a mug and placing it in the coffee maker, paired with shorter step-by-step instructions.
@@ -281,19 +281,21 @@ As an example of using context to aid in the overall task, Wang et al. give the 
 \section{Closing the Sim to Real Gap}
 \subsection{Cross training}
 Reference the Raptor paper here...specifically how they use multiple drone policies as teachers to generalize
-control policies for stabalization and point-point flight control.
+control policies for stabilization and point-point flight control.
 \subsection{Policy Splitting}
 While some approaches directly use high-level goals for training control-level policies, and others take a more modular approach \citep{embodiedAiSurvey}, the authors of \citep{aerovlaEccv} utilize the MLLM methodology to get the best of both worlds. In each step, an evaluator issues directional commands (e.g. "forward-right") based on the drones current bearing and the position of the object it's looking for. This method combines VLN splitting with object navigation methods.
 \subsection{Efficient Searching}
-In unseen enviornments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalities for being inefficient. For example, time and collisions are subtracted from the reward
-in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
+In unseen environments (especially for out-of-domain scenarios) agents must need to be able to make efficient use of their time and resources. There are different types of penalties for being inefficient. For example, time and collisions are subtracted from the reward
+in a navigation task \citet[Section~2]{uavVln}. In \citep{assumptionsToActions} the authors include communication as a cost in the action function.  That is, actions should be taking the team closer to completing the goal; we want the actions that take the team to the goal the quickest.  In order to generalize, a policy should be robust enough to be useful in unforeseen environments; this is clearly important in a real world deployment \citet[Section~IV.B]{embodiedAiSurvey}.  In \citep{lookAround} the authors use a combination of model-based and model-free reinforcement learning to learn to look around in unseen environments.  They use a model-based approach to plan a path to the next best view, and a model-free approach to execute the action.  This is a good example of how to use a combination of approaches to generalize to unseen environments which is crucial to bridging the sim-to-real gap.  Behaviors that encourage a policy to explore in an unknown environment generalize to most applications.
 
 
 
-\section{Scenario Synthesis}
-Real to sim to real is an example of using realworld data to train a simulator which is then applied to the real world \citep{real2sim2real}.
-\section{Falsification}
-Talk about sim 2 val paper here and get into some details of the statisical methodology.
+\subsection{Scenario Synthesis}
+Real to sim to real is an example of using real world data to train a simulator which is then applied to the real world \citep{real2sim2real}.
+\subsection{Falsification}
+Talk about sim 2 val paper here and get into some details of the statistical methodology.
+
+\section{Challenges and Directions}
 
 % Make sure you finish the checklist below before submission.
 \section*{Student Checklist (REMOVE BEFORE FINAL SUBMISSION)}
